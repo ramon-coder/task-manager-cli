@@ -8,6 +8,12 @@ A simple command-line task manager application built with Node.js and Commander.
 - List all tasks
 - Remove tasks by ID
 - Mark tasks as complete
+- Set priority levels (high, medium, low)
+- Assign categories to tasks
+- Set due dates for tasks
+- Filter tasks by category
+- Filter tasks by priority
+- Search tasks by text
 
 ## Installation
 
@@ -33,6 +39,16 @@ Make sure you are in the project directory and have installed the dependencies.
 node index.js add "Your task description"
 ```
 
+### Add a task with priority and category
+```bash
+node index.js add "Finish project" -p high -c work
+```
+
+### Add a task with due date
+```bash
+node index.js add "Call dentist" -d 2026-05-15
+```
+
 ### List tasks
 ```bash
 node index.js list
@@ -48,35 +64,72 @@ node index.js remove <task-id>
 node index.js complete <task-id>
 ```
 
+### Filter tasks by category
+```bash
+node index.js filter-category work
+```
+
+### Filter tasks by priority
+```bash
+node index.js filter-priority high
+```
+
+### Search tasks
+```bash
+node index.js search project
+```
+
 ## Example
 
 ```bash
 $ node index.js add "Buy groceries"
 Task added: "Buy groceries"
 
-$ node index.js add "Finish project report"
+$ node index.js add "Finish project report" -p high -c work
 Task added: "Finish project report"
 
-$ node index.js list
-Tasks:
-[ ] 1. Buy groceries
-[ ] 2. Finish project report
-
-$ node index.js complete 1
-Task 1 marked as complete.
+$ node index.js add "Call mom" -p low -c personal -d 2026-05-05
+Task added: "Call mom"
 
 $ node index.js list
 Tasks:
-[x] 1. Buy groceries
-[ ] 2. Finish project report
+[ ] !!1. Buy groceries [general]
+[ ] !!2. Finish project report [work]
+[ ] *3. Call mom [personal] (Due: 5/5/2026)
 
-$ node index.js remove 2
-Task 2 removed.
+$ node index.js filter-category work
+Tasks in category 'work':
+[ ] !!2. Finish project report
+
+$ node index.js filter-priority high
+Tasks with priority 'high':
+[ ] !!2. Finish project report [work]
+
+$ node index.js search mom
+Search results for 'mom':
+[ ] *3. Call mom [personal] (Due: 5/5/2026)
+
+$ node index.js complete 2
+Task 2 marked as complete.
 
 $ node index.js list
 Tasks:
-[x] 1. Buy groceries
+[ ] !!1. Buy groceries [general]
+[x] !!2. Finish project report [work]
+[ ] *3. Call mom [personal] (Due: 5/5/2026)
+
+$ node index.js remove 3
+Task 3 removed.
+
+$ node index.js list
+Tasks:
+[ ] !!1. Buy groceries [general]
+[x] !!2. Finish project report [work]
 ```
+
+## Note about dates
+
+When using the due date option, please use the format YYYY-MM-DD (like 2026-12-31 for December 31, 2026).
 
 ## License
 
