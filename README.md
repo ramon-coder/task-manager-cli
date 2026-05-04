@@ -4,133 +4,96 @@ A simple command-line task manager application built with Node.js and Commander.
 
 ## Features
 
-- Add new tasks
-- List all tasks
-- Remove tasks by ID
-- Mark tasks as complete
-- Set priority levels (high, medium, low)
-- Assign categories to tasks
-- Set due dates for tasks
-- Filter tasks by category
-- Filter tasks by priority
-- Search tasks by text
+- ✅ Add tasks with optional priority, category, and due date
+- 📋 List all pending and completed tasks
+- ✅ Mark tasks as complete
+- ❌ Remove tasks by ID
+- 🔍 Filter tasks by category or priority
+- 🔎 Search tasks by text or category
 
 ## Installation
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/task-manager-cli.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd task-manager-cli
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
 ## Usage
 
-Make sure you are in the project directory and have installed the dependencies.
-
 ### Add a task
+
 ```bash
-node index.js add "Your task description"
+node index.js add "Buy groceries" -p high -c shopping -d 2024-12-31
 ```
 
-### Add a task with priority and category
-```bash
-node index.js add "Finish project" -p high -c work
-```
+Options:
+- `-p, --priority <level>` - Priority level (high, medium, low). Default: medium
+- `-c, --category <name>` - Category name. Default: general
+- `-d, --due <date>` - Due date in YYYY-MM-DD format
 
-### Add a task with due date
-```bash
-node index.js add "Call dentist" -d 2026-05-15
-```
+### List all tasks
 
-### List tasks
 ```bash
 node index.js list
 ```
 
+### Complete a task
+
+```bash
+node index.js complete 1
+```
+
 ### Remove a task
+
 ```bash
-node index.js remove <task-id>
+node index.js remove 1
 ```
 
-### Mark a task as complete
+### Filter by category
+
 ```bash
-node index.js complete <task-id>
+node index.js filter-category shopping
 ```
 
-### Filter tasks by category
-```bash
-node index.js filter-category work
-```
+### Filter by priority
 
-### Filter tasks by priority
 ```bash
 node index.js filter-priority high
 ```
 
 ### Search tasks
-```bash
-node index.js search project
-```
-
-## Example
 
 ```bash
-$ node index.js add "Buy groceries"
-Task added: "Buy groceries"
-
-$ node index.js add "Finish project report" -p high -c work
-Task added: "Finish project report"
-
-$ node index.js add "Call mom" -p low -c personal -d 2026-05-05
-Task added: "Call mom"
-
-$ node index.js list
-Tasks:
-[ ] !!1. Buy groceries [general]
-[ ] !!2. Finish project report [work]
-[ ] *3. Call mom [personal] (Due: 5/5/2026)
-
-$ node index.js filter-category work
-Tasks in category 'work':
-[ ] !!2. Finish project report
-
-$ node index.js filter-priority high
-Tasks with priority 'high':
-[ ] !!2. Finish project report [work]
-
-$ node index.js search mom
-Search results for 'mom':
-[ ] *3. Call mom [personal] (Due: 5/5/2026)
-
-$ node index.js complete 2
-Task 2 marked as complete.
-
-$ node index.js list
-Tasks:
-[ ] !!1. Buy groceries [general]
-[x] !!2. Finish project report [work]
-[ ] *3. Call mom [personal] (Due: 5/5/2026)
-
-$ node index.js remove 3
-Task 3 removed.
-
-$ node index.js list
-Tasks:
-[ ] !!1. Buy groceries [general]
-[x] !!2. Finish project report [work]
+node index.js search "groceries"
 ```
 
-## Note about dates
+## Data Storage
 
-When using the due date option, please use the format YYYY-MM-DD (like 2026-12-31 for December 31, 2026).
+Tasks are stored in `tasks.json` in the project directory with the following structure:
+
+```json
+{
+  "nextId": 2,
+  "tasks": [
+    {
+      "id": 1,
+      "text": "Buy groceries",
+      "completed": false,
+      "priority": "high",
+      "category": "shopping",
+      "dueDate": "2024-12-31T00:00:00.000Z",
+      "createdAt": "2024-01-15T10:30:00.000Z"
+    }
+  ]
+}
+```
+
+## Display Symbols
+
+- `[ ]` - Incomplete task
+- `[x]` - Completed task
+- `!!` - High priority
+- `*` - Low priority (default shows no symbol)
 
 ## License
 
-This project is licensed under the ISC License.
+ISC
